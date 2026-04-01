@@ -1,5 +1,6 @@
 module "prod_compute_1" {
-  source      = "../modules/compute"
+  source  = "app.terraform.io/Niveditha_DevSecOpS/Compute/aws"
+  version = "1.0.0"
   environment = module.prod_vpc_1.environment
   amis = { eu-west-1 = "ami-0324bce2436ce02b2"
     eu-west-2 = "ami-09dbc7ce74870d573"
@@ -17,7 +18,8 @@ module "prod_compute_1" {
 }
 
 module "prod_elb_1" {
-  source          = "../modules/elb"
+   source  = "app.terraform.io/Niveditha_DevSecOpS/elb/aws"
+  version = "1.0.0"
   environment     = module.prod_vpc_1.environment
   nlbname         = "prod-nlb"
   subnets         = module.prod_vpc_1.public_subnets_id
@@ -27,7 +29,8 @@ module "prod_elb_1" {
 }
 
 module "prod_elb_1_public" {
-  source          = "../modules/elb"
+   source  = "app.terraform.io/Niveditha_DevSecOpS/elb/aws"
+  version = "1.0.0"
   environment     = module.prod_vpc_1.environment
   nlbname         = "prod-nlb-public"
   subnets         = module.prod_vpc_1.public_subnets_id
@@ -37,7 +40,8 @@ module "prod_elb_1_public" {
 }
 
 module "prod_iam_1" {
-  source              = "../modules/iam"
+   source  = "app.terraform.io/Niveditha_DevSecOpS/iam/aws"
+  version = "1.0.0"
   environment         = module.prod_vpc_1.environment
   rolename            = "SaiTMRole"
   instanceprofilename = "SaiTMinstprofile"

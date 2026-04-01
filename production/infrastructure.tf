@@ -1,5 +1,6 @@
 module "prod_vpc_1" {
-  source             = "../modules/network"
+   source  = "app.terraform.io/Niveditha_DevSecOpS/network/aws"
+  version = "1.0.0"
   vpc_cidr           = var.vpc_cidr
   vpc_name           = var.vpc_name
   environment        = var.environment
@@ -10,7 +11,8 @@ module "prod_vpc_1" {
 }
 
 module "prod_sg_1" {
-  source        = "../modules/sg"
+   source  = "app.terraform.io/Niveditha_DevSecOpS/sg/aws"
+  version = "1.0.0"
   vpc_name      = module.prod_vpc_1.vpc_name
   vpc_id        = module.prod_vpc_1.vpc_id
   environment   = module.prod_vpc_1.environment
@@ -18,7 +20,8 @@ module "prod_sg_1" {
 }
 
 module "prod_natgw_1" {
-  source           = "../modules/nat"
+  source  = "app.terraform.io/Niveditha_DevSecOpS/nat/aws"
+  version = "1.0.0"
   public_subnet_id = module.prod_vpc_1.public_subnets_id_1
   vpc_name         = module.prod_vpc_1.vpc_name
 }
